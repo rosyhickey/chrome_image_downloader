@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Page Image Zipper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="wrapper">
+    <h3>页面图片打包下载</h3>
+    <p class="desc">点击按钮获取当前页面的所有图片，可勾选后打包下载。</p>
+    <button id="fetchBtn">获取图片</button>
+    <div id="imageList"></div>
+    <button id="downloadBtn" style="display:none;">打包下载 ZIP</button>
+    <div id="status"></div>
+  </div>
+
+  <script src="jszip.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
