@@ -26,3 +26,5 @@
 - 图片大小的读取依赖服务器响应头，部分站点可能显示“大小未知”
 - 动态 GIF 转 WebP 后会变成静态图
 - SVG、ICO 等格式转换失败时会自动保留原格式
+
+<img width="392" height="751" alt="imgdownload" src="https://github.com/user-attachments/assets/d66ffce6-7419-4c07-8a3e-a317954ca8b8" />
