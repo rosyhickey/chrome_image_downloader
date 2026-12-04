@@ -8,11 +8,45 @@
 <body>
   <div id="wrapper">
     <h3>页面图片打包下载</h3>
-    <p class="desc">点击按钮获取当前页面的所有图片，可勾选后打包下载。</p>
+    <p class="desc">点击获取当前页面图片，可全选或按类型批量选择后打包下载。</p>
     <button id="fetchBtn">获取图片</button>
+    <details id="settingsPanel">
+      <summary>导出设置</summary>
+      <div class="settings-body">
+        <label class="setting-row">
+          <input type="checkbox" id="exportUrls">
+          <span>导出图片 URL 清单</span>
+        </label>
+        <label class="setting-row">
+          <input type="checkbox" id="splitByType">
+          <span>按照文件类型拆成多个 ZIP</span>
+        </label>
+        <label class="setting-row">
+          <input type="checkbox" id="convertToWebp">
+          <span>转换为 WebP 格式导出</span>
+        </label>
+        <label class="setting-row setting-select">
+          <span>文件命名</span>
+          <select id="namingRule">
+            <option value="sequence">001.jpg（序号）</option>
+            <option value="original">原文件名（重名自动编号）</option>
+            <option value="date-sequence">日期_序号（如 20261112_001.jpg）</option>
+          </select>
+        </label>
+      </div>
+    </details>
+    <div id="selectionBar" hidden>
+      <div class="select-actions">
+        <button id="selectAllBtn" class="secondary" type="button">全选</button>
+        <button id="invertBtn" class="secondary" type="button">反选</button>
+        <button id="selectNoneBtn" class="secondary" type="button">全不选</button>
+        <span id="selectedCount">已选 0 / 0</span>
+      </div>
+      <div id="typeFilters" aria-label="按图片类型选择"></div>
+    </div>
     <div id="imageList"></div>
-    <button id="downloadBtn" style="display:none;">打包下载 ZIP</button>
-    <div id="status"></div>
+    <button id="downloadBtn" hidden>打包下载 ZIP</button>
+    <div id="status" aria-live="polite"></div>
   </div>
 
   <script src="jszip.min.js"></script>
